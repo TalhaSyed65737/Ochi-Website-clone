@@ -1,0 +1,58 @@
+/* 1. Imports MUST be at the very top */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Manrope:wght@200..800&family=Outfit:wght@100..900&family=Poppins:ital,wght@100..900&display=swap');
+@import "tailwindcss";
+
+/* 2. Global Styles */
+* {
+  font-family: "Poppins", sans-serif;
+}
+
+/* 3. Locomotive Scroll Overrides (The essential part) */
+
+/* Locomotive Scroll sets overflow:hidden on the body itself. 
+   Using this class ensures the native scrollbar is hidden when smooth scrolling is active. 
+   This is often done by the library itself, but explicitly defining it is the most common fix. 
+*/
+html.has-scroll-smooth {
+  overflow: hidden;
+}
+
+/* This targets the body when smooth scrolling is active to suppress any remaining native scrollbar. */
+html.has-scroll-smooth body {
+  overflow: hidden;
+}
+
+/* Generally, leave the data-scroll-container styling alone unless required for specific effects. */
+/* [data-scroll-container] {
+  perspective: 1px; 
+} */
+
+
+/* 4. Custom Scrollbar Styling (Ensure this matches the library's generated HTML structure) */
+
+/* The .c-scrollbar is the track */
+.c-scrollbar {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 10px;
+  height: 100vh;
+  /* Use a transparent background or low-opacity color for a better look */
+  background: rgba(241, 241, 241, 0.1); 
+  z-index: 999;
+}
+
+/* The .c-scrollbar_thumb is the draggable part */
+.c-scrollbar_thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  background: #333; /* Dark color for visibility */
+  border-radius: 5px; /* Add rounded edges for aesthetic */
+}
+
+/* State when the thumb is being dragged or hovered */
+.c-scrollbar_thumb:hover {
+  background: #555;
+}
